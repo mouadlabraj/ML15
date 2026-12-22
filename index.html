@@ -1,76 +1,93 @@
-<!doctype html>
-<html lang="en" data-theme="dark">
-<head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<link rel="icon" href="images/logo.png">
-<title>ML15 | T-shirt brand</title>
-<link href="https://fonts.googleapis.com/css2?family=Anton&family=Space+Grotesk:wght@400;600&display=swap" rel="stylesheet">
+<!DOCTYPE html>
+<html lang="en" data-theme="dark"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ML15 | Outfit Brand</title><link rel="icon" href="images/logo.png">
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Poppins:wght@400;600&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#fbe0e2;--ink:#2a0509;--card:#fff;--red:#d3121f;--blue:#1247c9;--green:#08792f}
-[data-theme=dark]{--bg:#350509;--ink:#ffeef0;--card:#160204;--green:#35e06f}
+:root{--red:#e10b17;--blue:#1b4fd8;--green:#0a8a45;--bg:#f4f4f5;--card:#fff;--text:#141414}
+[data-theme=dark]{--bg:#0c0c0d;--card:#18181a;--text:#f5f5f5;--green:#35e07f}
 *{box-sizing:border-box;margin:0}html{scroll-behavior:smooth}
-body{font-family:'Space Grotesk',sans-serif;color:var(--ink);background:var(--bg) linear-gradient(rgba(211,18,31,.12) 1px,transparent 1px) 0 0/100% 36px}
-header{position:sticky;top:0;z-index:5;background:var(--red);color:#fff;display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;padding:12px 5%}
-.logo{font:32px Anton,Impact,sans-serif;letter-spacing:2px}
-.tools{display:flex;gap:6px}
-button{font:600 14px 'Space Grotesk',sans-serif;cursor:pointer;border:2px solid #fff;background:none;color:#fff;border-radius:4px;padding:6px 11px}
-button[aria-pressed=true]{background:var(--blue);border-color:var(--blue)}
-button:focus-visible,.card:focus-visible{outline:3px solid #ffd400;outline-offset:2px}
-.hero{padding:56px 5% 36px;text-align:center}
-h1{font:clamp(56px,13vw,150px)/1 Anton,Impact,sans-serif;color:var(--red);text-shadow:5px 5px 0 var(--blue)}
-.hero p{font-size:18px;margin-top:16px}
-main{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:22px;padding:0 5% 60px}
-.card{all:unset;cursor:pointer;display:flex;flex-direction:column;background:var(--card);border-bottom:6px solid var(--red);text-align:center}
-.stage{background:radial-gradient(circle,#2f6bf0,#0a2a85);padding:18px;aspect-ratio:1}
-.stage img{width:100%;height:100%;object-fit:contain;transition:transform .25s}
-.card:hover img,.card:focus-visible img{transform:scale(1.08)}
-.name{font:22px Anton,Impact,sans-serif;letter-spacing:1px;padding:12px 8px 2px}
-.price{color:var(--green);font-weight:600;font-size:20px;padding-bottom:12px}
-dialog{border:4px solid var(--red);padding:0;width:min(620px,94vw);margin:auto;background:var(--card);color:var(--ink);text-align:center}
-dialog::backdrop{background:rgba(20,0,3,.85)}
-dialog .close{position:absolute;top:8px;right:8px;background:var(--red)}
-footer{background:var(--blue);color:#fff;text-align:center;padding:26px}
-@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
-.logo{display:flex;align-items:center;gap:10px}.logo img{width:44px;height:44px;border-radius:50%}
-.brand{width:min(280px,70vw);border:4px solid var(--red);border-radius:12px;margin-bottom:20px}
-</style>
-</head>
-<body>
-<header>
-  <div class="logo"><img src="images/logo.png" alt="">ML15</div>
-  <div class="tools">
-    <button data-cur="MAD">DH</button><button data-cur="EUR">€ EUR</button><button data-cur="USD">$ USD</button>
-    <button id="theme"></button>
-  </div>
-</header>
-<section class="hero"><img class="brand" src="images/logo.png" alt="ML15 logo"><h1>ML15</h1><p>Printed T-shirts for drill, anime, football and cartoon fans. Tap a shirt to see it up close.</p></section>
-<main id="grid"></main>
-<dialog id="view">
-  <button class="close" onclick="view.close()">Close</button>
-  <div class="stage"><img id="vimg" alt=""></div>
-  <p class="name" id="vname"></p><p class="price" id="vprice"></p>
-</dialog>
-<footer>© 2026 ML15. Made by Mouad Labraj.</footer>
+body{font:15px Poppins,sans-serif;background:var(--bg);color:var(--text)}
+button,a{font:inherit;color:inherit;cursor:pointer;text-decoration:none}
+button{border:1px solid currentColor;background:none;padding:8px 16px}
+[aria-pressed=true],.solid{background:var(--red);border-color:var(--red);color:#fff}
+h1,h2{font-family:Anton,Impact,sans-serif;font-weight:400;text-transform:uppercase}h2{font-size:32px;margin:48px 0 20px;text-align:center}
+header{background:#0a0a0a;color:#fff;display:flex;flex-wrap:wrap;gap:14px;align-items:center;justify-content:space-between;padding:12px 4%}
+header img{width:46px;height:46px;border-radius:50%;vertical-align:middle;margin-right:8px}
+nav,.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}nav a{padding:4px 10px;border-bottom:2px solid transparent}nav a:hover{border-color:var(--red)}
+.hero{background:radial-gradient(circle at 50% 40%,#4a060b,#0a0a0a 65%);color:#fff;display:grid;grid-template-columns:1fr 1.3fr 1fr;align-items:center;gap:16px;padding:32px 4%;overflow:hidden}
+h1{font-size:clamp(56px,9vw,130px);line-height:.95;font-style:italic}h1 b{color:var(--red);font-weight:400;display:block}
+#himg{width:100%;transform:rotate(-8deg);filter:drop-shadow(0 30px 30px #000)}
+.price{color:var(--green);font-weight:600}.hero .price{color:#35e07f;font-size:30px}
+.thumbs button{width:64px;height:64px;padding:2px;border-color:#555;background:var(--blue)}.thumbs img{width:100%}.thumbs [aria-pressed=true]{background:var(--blue);border:3px solid var(--red)}
+.band{background:var(--red);color:#fff;display:flex;justify-content:space-around;flex-wrap:wrap;padding:14px;font:22px Anton,Impact,sans-serif;letter-spacing:2px}
+main{max-width:1150px;margin:auto;padding:0 4% 48px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:18px}
+.card{background:var(--card);padding:10px 10px 14px}.card img,#vimg{width:100%;display:block;background:radial-gradient(#3b73f5,#0c2a80);cursor:pointer}
+.card p{margin:8px 0}.card .row{justify-content:space-between}
+dialog{background:var(--card);color:var(--text);border:3px solid var(--red);width:min(520px,94vw);padding:16px;margin:auto}dialog::backdrop{background:#000c}dialog .row{margin-top:12px}
+.dash{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:14px}.box{background:var(--card);padding:18px;border-radius:12px;border-left:5px solid var(--blue)}.box b{display:block;font-size:26px}
+.scroll{overflow-x:auto;background:var(--card);margin-top:18px;border-radius:12px}table{width:100%;border-collapse:collapse}td,th{padding:12px;text-align:left;white-space:nowrap}
+.bar{height:8px;background:var(--blue);border-radius:4px;margin-bottom:10px}
+footer{text-align:center;padding:24px;background:#0a0a0a;color:#bbb}
+[hidden]{display:none!important}
+@media(max-width:750px){.hero{grid-template-columns:1fr;text-align:center}.thumbs{justify-content:center}}
+</style></head><body>
+<header><a href="#home"><img src="images/logo.png" alt="">ML15</a>
+<nav><a href="#home">Home</a><a href="#shop">Shop</a><a href="#dashboard">Dashboard</a></nav>
+<div class="row"><button data-cur="MAD">DH</button><button data-cur="EUR">€</button><button data-cur="USD">$</button><button id="theme"></button><button id="cartbtn" class="solid"></button></div></header>
+<div id="store">
+<section class="hero" id="home"><div><h1>Wear<b>ML15</b></h1><p>Bold printed T-shirts: drill, anime, football and cartoons.</p></div>
+<img id="himg" alt=""><div><h2 id="hname" style="text-align:inherit;margin:0"></h2><p class="price" id="hprice"></p>
+<div class="row thumbs" id="thumbs" style="margin:14px 0;justify-content:inherit"></div>
+<div class="row" style="justify-content:inherit"><button id="hadd" class="solid">Add to cart</button><button id="hbuy">Buy now</button></div></div></section>
+<div class="band"><span>DRILL</span><span>ANIME</span><span>FOOTBALL</span><span>CARTOONS</span></div>
+<main id="shop"><h2>Our collection</h2><div class="row" id="tabs" style="justify-content:center;margin-bottom:20px"></div><div class="grid" id="grid"></div></main></div>
+<main id="dashboard" hidden><h2>Dashboard</h2><p>Demo: shows only the orders placed in this browser.</p><br>
+<div class="dash" id="stats"></div><div class="scroll"><table><thead><tr><th>Product</th><th>Qty</th><th>Total</th><th>Status</th><th>Date</th><th>Time</th></tr></thead><tbody id="rows"></tbody></table></div>
+<h2>Top products</h2><div id="top"></div></main>
+<footer>© ML15. Made by Mouad Labraj</footer>
+<dialog id="view"><img id="vimg" alt=""><h2 id="vname" style="margin:10px 0 0"></h2><p class="price" id="vprice"></p><div class="row"><button id="vadd" class="solid">Add to cart</button><button onclick="view.close()">Close</button></div></dialog>
+<dialog id="cartbox"><h2 style="margin:0">Your cart</h2><div id="items"></div><p class="price" id="total"></p><div class="row"><button id="order" class="solid">Place demo order</button><button onclick="cartbox.close()">Close</button></div></dialog>
 <script>
-// [image number, name, price in DH]. The first one is shown first.
 const shirts=[[2,"Central Cee UK Drill",220],[10,"Lferda 7M7",250],[9,"Red Devil 2005",230],[3,"Urban Ninja",200],[4,"Just Kind Angel",190],[1,"Wonderful Life",150],[7,"Wanted Pirate",180],[6,"Mystery Van Crew",160],[5,"Chronicles Heroes",120],[8,"Shhh Impostor",90]];
 // Approximate value of 1 unit in DH (December 2026). Update when needed.
 const rates={MAD:1,EUR:11.03,USD:10.35};
 const store={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
-let cur=rates[store.get('cur')]?store.get('cur'):'MAD', opened;
+const $=id=>document.getElementById(id);
+const load=(k,d)=>{try{return JSON.parse(store.get(k))??d}catch(e){return d}};
+let cur=rates[load('currency')]?load('currency'):'MAD',cart=load('cart',[]),orders=load('orders',[]),hero=shirts[0],opened=hero,tab='All';
 const price=dh=>cur==='MAD'?dh+' DH':new Intl.NumberFormat('en-US',{style:'currency',currency:cur}).format(dh/rates[cur]);
+const find=i=>shirts.find(s=>s[0]==i);
+const cats={All:[2,10,9,3,4,1,7,6,5,8],Music:[2,10],'Anime & Cartoons':[3,7,6,5,8],'Football & Street':[9,4,1]};
+const sum=a=>a.reduce((t,i)=>t+find(i)[2],0);
 function render(){
-  grid.innerHTML=shirts.map(([i,n,p])=>`<button class="card" data-i="${i}"><span class="stage"><img src="images/${i}.webp" alt="${n} T-shirt" loading="lazy"></span><span class="name">${n}</span><span class="price">${price(p)}</span></button>`).join('');
-  document.querySelectorAll('[data-cur]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.cur===cur));
-  if(opened) vprice.textContent=price(opened[2]);
+ const [i,n,p]=hero;$('himg').src=`images/${i}.webp`;$('himg').alt=n;$('hname').textContent=n;$('hprice').textContent=price(p);
+ $('thumbs').innerHTML=shirts.slice(0,4).map(s=>`<button data-h="${s[0]}" aria-pressed="${s===hero}" aria-label="${s[1]}"><img src="images/${s[0]}.webp" alt=""></button>`).join('');
+ $('tabs').innerHTML=Object.keys(cats).map(c=>`<button data-tab="${c}" aria-pressed="${c===tab}">${c}</button>`).join('');
+ $('grid').innerHTML=cats[tab].map(find).map(([i,n,p])=>`<article class="card"><img src="images/${i}.webp" alt="${n}" data-open="${i}"><p>${n}</p><div class="row"><span class="price">${price(p)}</span><button data-add="${i}">Add +</button></div></article>`).join('');
+ document.querySelectorAll('[data-cur]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.cur===cur));
+ $('cartbtn').textContent=`Cart (${cart.length})`;$('vprice').textContent=price(opened[2]);
+ $('items').innerHTML=cart.map((i,k)=>`<div class="row" style="justify-content:space-between"><span>${find(i)[1]}</span><button data-del="${k}">Remove</button></div>`).join('')||'<p>Your cart is empty.</p>';
+ $('total').textContent='Total: '+price(sum(cart));$('order').hidden=!cart.length;
+ const sold=orders.flatMap(o=>o.items),count=i=>sold.filter(x=>x==i).length;
+ $('stats').innerHTML=[['Orders',orders.length],['Items sold',sold.length],['Revenue',price(sum(sold))],['Products',shirts.length]].map(([a,b])=>`<div class="box">${a}<b>${b}</b></div>`).join('');
+ $('rows').innerHTML=orders.map(o=>{const d=new Date(o.at);return `<tr><td>${o.items.map(i=>find(i)[1]).join(', ')}</td><td>${o.items.length}</td><td class="price">${price(sum(o.items))}</td><td>Demo</td><td>${d.toLocaleDateString('en-GB')}</td><td>${d.toLocaleTimeString('en-GB').slice(0,5)}</td></tr>`}).join('')||'<tr><td colspan="6">No orders yet.</td></tr>';
+ $('top').innerHTML=shirts.filter(s=>count(s[0])).sort((a,b)=>count(b[0])-count(a[0])).slice(0,5).map(s=>`<p>${s[1]} (${count(s[0])})</p><div class="bar" style="width:${count(s[0])/sold.length*100}%"></div>`).join('')||'<p style="text-align:center">No sales yet.</p>';
 }
-grid.onclick=e=>{const c=e.target.closest('.card');if(!c)return;
-  opened=shirts.find(s=>s[0]==c.dataset.i);
-  vimg.src=`images/${opened[0]}.webp`;vimg.alt=opened[1];vname.textContent=opened[1];vprice.textContent=price(opened[2]);view.showModal()};
-document.querySelectorAll('[data-cur]').forEach(b=>b.onclick=()=>{cur=b.dataset.cur;store.set('cur',cur);render()});
-function setTheme(t){document.documentElement.dataset.theme=t;theme.textContent=t==='dark'?'Light mode':'Dark mode';store.set('theme',t)}
-theme.onclick=()=>setTheme(document.documentElement.dataset.theme==='dark'?'light':'dark');
-setTheme(store.get('theme')||'dark');render();
-</script>
-</body>
-</html>
+const save=()=>{store.set('cart',JSON.stringify(cart));store.set('orders',JSON.stringify(orders));render()};
+const add=i=>{cart.push(+i);save()};
+document.onclick=e=>{const t=e.target.closest('button,[data-open]');if(!t)return;const d=t.dataset;
+ if(d.cur){cur=d.cur;store.set('currency',JSON.stringify(cur));render()}
+ if(d.h){hero=find(d.h);render()} if(d.tab){tab=d.tab;render()} if(d.add)add(d.add);
+ if(d.del){cart.splice(+d.del,1);save()}
+ if(d.open){opened=find(d.open);$('vimg').src=t.src;$('vimg').alt=$('vname').textContent=opened[1];render();$('view').showModal()}};
+$('hadd').onclick=()=>add(hero[0]);$('hbuy').onclick=()=>{add(hero[0]);$('cartbox').showModal()};
+$('vadd').onclick=()=>{add(opened[0]);$('view').close()};$('cartbtn').onclick=()=>$('cartbox').showModal();
+$('order').onclick=()=>{orders.unshift({items:cart,at:Date.now()});cart=[];save();$('cartbox').close();location.hash='dashboard'};
+function route(){const d=location.hash==='#dashboard';$('dashboard').hidden=!d;$('store').hidden=d;if(d)scrollTo(0,0);else if(location.hash==='#shop')$('shop').scrollIntoView()}
+onhashchange=route;
+function setTheme(t){document.documentElement.dataset.theme=t;$('theme').textContent=t==='dark'?'Light':'Dark';store.set('theme',t)}
+$('theme').onclick=()=>setTheme(document.documentElement.dataset.theme==='dark'?'light':'dark');
+setTheme(store.get('theme')||'dark');render();route();
+</script></body></html>
